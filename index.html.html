@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Latihan Web</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .kepala {
+            background-color: #1e215f;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .menu {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu ul {
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu ul li {
+            display: inline;
+            margin: 15px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .menu a:hover {
+            background-color: #003983;
+            border-radius: 5px;
+        }
+
+        .samping {
+            float: left;
+            width: 25%;
+            background-color: #e1e6f0;
+            padding: 20px;
+            box-sizing: border-box;
+            min-height: 400px;
+        }
+
+        .samping .profil {
+            display: block;
+            width: 200px;
+            height: 300px;
+            object-fit: cover;
+            margin: 15px auto;
+        }
+
+        .samping h3 {
+            color: #1e215f;
+            border-bottom: 2px solid #1e215f;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        .tengah {
+            float: left;
+            width: 75%;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: white;
+            min-height: 400px;
+        }
+
+        .tengah h3 {
+            color: #1e215f;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .kaki {
+            clear: both;
+            background-color: #1e215f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="kepala">
+        <h1>Profil Pribadi</h1>
+    </div>
+
+    <div class="menu">
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#porto">Porto</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+
+    <div class="samping">
+        <h3>Tentang Penulis</h3>
+
+        <img src="foto egi.jpeg" class="profil">
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Doloremque nisi in eaque culpa ratione? Magni repellat
+            fugiat fugit nulla doloribus dolorum ab deserunt quo
+            exercitationem aperiam ad neque, sint quia.
+        </p>
+    </div>
+
+    <div class="tengah">
+        <h3>Konten</h3>
+        <h4 id="beranda">Beranda</h4>
+        <p>Ini adalah halaman beranda profil saya.</p>
+
+        <h4 id="profil">Profil</h4>
+        <p>Saya adalah seorang mahasiswa semester 3 di Universitas Muhammadiyah Kuningan yang sedang belajar CSS</p>
+
+        <h4 id="artikel">Artikel</h4>
+        <p>Ini adalah halaman artikel.</p>
+
+        <h4 id="porto">Porto</h4>
+        <p>Ini adalah projek yang sudah saya kerjakan <a href="https://github.com/egisugiar203-alt">Github Egi</a> </p>
+
+        <h4 id="kontak">Kontak</h4>
+        <p>Hubingi saya <a href="https://www.instagram.com/su8iaar?gwpx=MWlhamUwcndvdmhlMQ=">Instgram saya</a></p>
+    </div>
+
+    <div class="kaki">
+        <h3>Terimakasih</h3>
+        <p>&copy; 2026 Latihan Web. All Rights Reserved.</p>
+    </div>
+
+</body>
+</html>
