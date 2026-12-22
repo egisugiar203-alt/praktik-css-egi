@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pribadi - V3</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- AOS ANIMATION -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* TEMA TERANG */
+        :root {
+            --background: #f0f2f5;
+            --text: #333;
+            --sidebar: #e1e6f0;
+            --content: white;
+            --primary: #1e215f;
+            --menu: #333;
+            --border: #ddd;
+        }
+
+        /* TEMA GELAP */
+        [data-theme="dark"] {
+            --background: #121212;
+            --text: #eeeeee;
+            --sidebar: #24283a;
+            --content: #1e1e1e;
+            --primary: #5264c9;
+            --menu: #181818;
+            --border: #444;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* HEADER */
+        .kepala {
+            background-color: var(--primary);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .kepala h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .kepala p {
+            margin-bottom: 0;
+        }
+
+        /* TOMBOL DARK MODE */
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            padding: 10px 15px;
+            border: 1px solid white;
+            border-radius: 20px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* MENU */
+        .menu {
+            background-color: var(--menu);
+            padding: 12px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu ul {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .menu ul li {
+            margin: 5px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background-color: #003983;
+            transform: translateY(-3px);
+        }
+
+        /* ISI UTAMA */
+        .isi {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* SIDEBAR */
+        .samping {
+            width: 30%;
+            background-color: var(--sidebar);
+            padding: 25px;
+            transition: background-color 0.4s;
+        }
+
+        .samping .profil {
+            display: block;
+            width: 200px;
+            max-width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 15px auto;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .samping .profil:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .samping h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        /* KONTEN */
+        .tengah {
+            width: 70%;
+            padding: 25px;
+            background-color: var(--content);
+            transition: background-color 0.4s;
+        }
+
+        .tengah h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .tengah h4 {
+            color: var(--primary);
+            margin-top: 25px;
+        }
+
+        .tengah a {
+            color: #397bd1;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .tengah a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        .kaki {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .kaki h3 {
+            margin-top: 0;
+        }
+
+        /* TABLET */
+        @media screen and (max-width: 768px) {
+            .isi {
+                flex-direction: column;
+            }
+
+            .samping,
+            .tengah {
+                width: 100%;
+            }
+
+            .samping {
+                text-align: center;
+            }
+
+            .samping p {
+                text-align: left;
+            }
+        }
+
+        /* HP */
+        @media screen and (max-width: 480px) {
+            .kepala {
+                padding: 65px 10px 25px;
+            }
+
+            .kepala h1 {
+                font-size: 24px;
+            }
+
+            .kepala p {
+                font-size: 14px;
+            }
+
+            .theme-btn {
+                top: 12px;
+                right: 10px;
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .menu {
+                padding: 8px 4px;
+            }
+
+            .menu ul {
+                gap: 2px;
+            }
+
+            .menu ul li {
+                margin: 2px;
+            }
+
+            .menu a {
+                font-size: 12px;
+                padding: 8px 9px;
+            }
+
+            .samping,
+            .tengah {
+                padding: 18px;
+            }
+
+            .samping .profil {
+                width: 170px;
+                height: 220px;
+            }
+
+            .tengah h3 {
+                font-size: 20px;
+            }
+
+            .tengah p,
+            .samping p {
+                font-size: 14px;
+            }
+
+            .kaki {
+                padding: 15px;
+            }
+        }
+
+        /* AKSESIBILITAS ANIMASI */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <!-- MENGINGAT TEMA TERAKHIR -->
+    <script>
+        try {
+            const temaTersimpan = localStorage.getItem("tema");
+            if (temaTersimpan === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        } catch (error) {
+            console.log("Penyimpanan tema tidak tersedia.");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="kepala" data-aos="fade-down">
+        <button class="theme-btn" id="themeBtn" onclick="ubahTema()">
+            🌙 Dark Mode
+        </button>
+
+        <h1>Profil Pribadi</h1>
+        <p>Selamat Datang di Website Pribadi Saya</p>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" data-aos="fade-down" data-aos-delay="150">
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#artikel">Artikel</a></li>
+            <li><a href="#porto">Porto</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="isi">
+
+        <!-- SIDEBAR -->
+        <div class="samping" data-aos="fade-right">
+            <h3>Tentang Penulis</h3>
+
+            <img src="foto egi.jpeg" class="profil" alt="Foto Profil Egi">
+
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Doloremque nisi in eaque culpa ratione? Magni repellat
+                fugiat fugit nulla doloribus dolorum ab deserunt quo
+                exercitationem aperiam ad neque, sint quia.
+            </p>
+        </div>
+
+        <!-- KONTEN -->
+        <div class="tengah" data-aos="fade-left">
+            <h3>Konten</h3>
+
+            <h4 id="beranda" data-aos="fade-up">Beranda</h4>
+            <p data-aos="fade-up">
+                Ini adalah halaman beranda profil saya.
+            </p>
+
+            <h4 id="profil" data-aos="fade-up">Profil</h4>
+            <p data-aos="fade-up">
+                Saya adalah seorang mahasiswa semester 3 di
+                Universitas Muhammadiyah Kuningan yang sedang belajar CSS.
+            </p>
+
+            <h4 id="artikel" data-aos="fade-up">Artikel</h4>
+            <p data-aos="fade-up">
+                Ini adalah halaman artikel.
+            </p>
+
+            <h4 id="porto" data-aos="fade-up">Porto</h4>
+            <p data-aos="fade-up">
+                Ini adalah projek yang sudah saya kerjakan.
+                <a href="https://github.com/egisugiar203-alt" target="_blank" rel="noopener noreferrer">
+                    Github Egi
+                </a>
+            </p>
+
+            <h4 id="kontak" data-aos="fade-up">Kontak</h4>
+            <p data-aos="fade-up">
+                Hubungi saya melalui
+                <a href="https://www.instagram.com/su8iaar?gwpx=MWlhamUwcndvdmhlMQ=" target="_blank" rel="noopener noreferrer">
+                    Instagram saya
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="kaki" data-aos="fade-up">
+        <h3>Terimakasih</h3>
+        <p>&copy; 2026 Latihan Web. All Rights Reserved.</p>
+    </div>
+
+    <!-- AOS JAVASCRIPT -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // MENGAKTIFKAN AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // FUNGSI DARK MODE
+        function ubahTema() {
+            const temaSekarang =
+                document.documentElement.getAttribute("data-theme");
+
+            const temaBaru =
+                temaSekarang === "dark" ? "light" : "dark";
+
+            if (temaBaru === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+
+            try {
+                localStorage.setItem("tema", temaBaru);
+            } catch (error) {
+                console.log("Tema tidak dapat disimpan.");
+            }
+
+            perbaruiTombol();
+        }
+
+        // MEMPERBARUI TULISAN TOMBOL
+        function perbaruiTombol() {
+            const tema =
+                document.documentElement.getAttribute("data-theme");
+
+            const tombol = document.getElementById("themeBtn");
+
+            if (tema === "dark") {
+                tombol.textContent = "☀️ Light Mode";
+            } else {
+                tombol.textContent = "🌙 Dark Mode";
+            }
+        }
+
+        perbaruiTombol();
+    </script>
+
+</body>
+</html>
